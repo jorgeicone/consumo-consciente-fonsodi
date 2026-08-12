@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa de Control Financiero Personal</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--cyan:#0077a8;--navy:#050d1f;--orange:#e07800;--green:#1a9e5f;--yellow:#c9930a;--red:#d92847;--line:#d7dee8;--soft:#f4f7fb}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;background:#e9eef5;color:#111d2e;line-height:1.5;padding:24px 12px}
+.sheet{max-width:900px;margin:0 auto 20px;background:#fff;border-radius:14px;padding:34px 38px;box-shadow:0 10px 40px rgba(0,0,0,.09)}
+.marcas{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.lockup{display:inline-flex;align-items:baseline;gap:7px;line-height:1}
+.lockup .lc{font-size:1.02rem;font-weight:800;color:#0077a8;letter-spacing:.4px;border-bottom:2px solid #0077a8;padding-bottom:3px}
+.lockup .ll{font-size:.92rem;font-weight:400;color:#5b6b80}
+.marcas .fon{font-size:.95rem;font-weight:800;letter-spacing:1.2px;color:#111d2e;
+  border:1px solid var(--line);border-radius:8px;padding:5px 14px;background:var(--soft)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:3px solid var(--navy);padding-bottom:16px;margin-bottom:6px;flex-wrap:wrap}
+h1{font-size:1.65rem;font-weight:900;letter-spacing:-.7px;line-height:1.1}
+h1 small{display:block;font-size:.78rem;font-weight:600;color:#5b6b80;letter-spacing:0;margin-top:5px;text-transform:none}
+.ident{font-size:.75rem;color:#5b6b80;text-align:right}
+.ident input{border:none;border-bottom:1px solid var(--line);font-family:inherit;font-size:.85rem;padding:3px 4px;width:170px;outline:none}
+.ident input:focus{border-color:var(--cyan)}
+.zone{margin-top:26px}
+.zh{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.zn{width:30px;height:30px;border-radius:8px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.9rem;flex:none}
+.zt{font-size:1.05rem;font-weight:800}
+.zd{font-size:.78rem;color:#5b6b80;margin:2px 0 12px 42px}
+table{width:100%;border-collapse:collapse;font-size:.87rem}
+th{text-align:left;font-size:.66rem;letter-spacing:1.2px;text-transform:uppercase;color:#5b6b80;padding:7px 8px;border-bottom:2px solid var(--line);font-weight:800}
+td{padding:4px 8px;border-bottom:1px solid #eef2f7}
+input.txt,input.num{border:none;font-family:inherit;font-size:.87rem;padding:6px 4px;width:100%;outline:none;background:transparent}
+input.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+input.txt:focus,input.num:focus{background:#f0f8fd;border-radius:4px}
+input::placeholder{color:#b3bfcd}
+.tot{background:var(--soft);font-weight:800}
+.tot td{border-bottom:none;padding:11px 8px}
+.tot .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--cyan);font-size:1rem}
+.sem-cell{width:130px;white-space:nowrap;text-align:center}
+.sem-cell label{display:inline-block;width:30px;height:26px;line-height:26px;border-radius:6px;border:1px solid var(--line);margin:0 2px;cursor:pointer;font-size:.72rem;font-weight:800;color:#94a3b4;text-align:center}
+.sem-cell input{display:none}
+.sem-cell input:checked+label{color:#fff}
+.sem-cell input.v:checked+label{background:var(--green);border-color:var(--green)}
+.sem-cell input.c:checked+label{background:var(--yellow);border-color:var(--yellow)}
+.sem-cell input.f:checked+label{background:var(--red);border-color:var(--red)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.76rem;color:#455467;margin:10px 0 14px 42px}
+.legend b{padding:2px 8px;border-radius:5px;color:#fff;font-size:.7rem;margin-right:5px}
+.lv{background:var(--green)}.lc{background:var(--yellow)}.lf{background:var(--red)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.res div{border:1px solid var(--line);border-radius:11px;padding:14px;text-align:center}
+.res span{display:block;font-size:.68rem;letter-spacing:1px;text-transform:uppercase;color:#5b6b80;font-weight:700;margin-bottom:6px}
+.res b{font-size:1.25rem;font-weight:900;font-variant-numeric:tabular-nums}
+.r-v b{color:var(--green)}.r-c b{color:var(--yellow)}.r-f b{color:var(--red)}.r-a b{color:var(--navy)}
+.hero{background:linear-gradient(120deg,#0a1730,#122a52);color:#fff;border-radius:14px;padding:22px 24px;margin-top:18px;text-align:center}
+.hero span{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;opacity:.7;font-weight:700}
+.hero b{display:block;font-size:2.1rem;font-weight:900;margin:6px 0;color:#39c9ff;font-variant-numeric:tabular-nums}
+.hero small{font-size:.83rem;opacity:.85;display:block}
+.firma{border:2px dashed var(--orange);border-radius:14px;padding:22px 24px;margin-top:18px;background:#fffaf3;font-size:1.02rem;line-height:2.4}
+.firma input{border:none;border-bottom:2px solid var(--orange);background:transparent;font-family:inherit;font-size:1rem;font-weight:700;padding:2px 6px;outline:none;color:#a35400}
+.firma .l{width:300px}.firma .m{width:150px;text-align:right}
+.filtros{margin-top:26px;border-top:2px dashed var(--line);padding-top:20px}
+.filtros h3{font-size:.72rem;letter-spacing:1.6px;text-transform:uppercase;color:#5b6b80;margin-bottom:12px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.fgrid div{background:var(--soft);border-radius:11px;padding:14px 16px;border-left:3px solid var(--cyan)}
+.fgrid b{display:block;font-size:.82rem;margin-bottom:4px}
+.fgrid p{font-size:.8rem;color:#455467}
+.hint{font-size:.74rem;color:#8494a6;margin-top:6px;margin-left:42px}
+.bar{display:flex;height:12px;border-radius:20px;overflow:hidden;margin-top:14px;background:#eef2f7}
+.bar i{display:block;transition:width .5s}
+.bar .bv{background:var(--green)}.bar .bc{background:var(--yellow)}.bar .bf{background:var(--red)}
+.tools{max-width:900px;margin:0 auto 16px;display:flex;gap:10px;flex-wrap:wrap}
+.tools button{background:var(--navy);color:#fff;border:none;font-family:inherit;font-weight:700;font-size:.8rem;padding:10px 20px;border-radius:50px;cursor:pointer}
+.tools button.alt{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.foot{max-width:900px;margin:0 auto;text-align:center;font-size:.74rem;color:#7b8a9c;padding:8px 0 30px}
+@media print{
+  body{background:#fff;padding:0}
+  .tools{display:none}
+  .sheet{box-shadow:none;max-width:100%;padding:14px 18px;border-radius:0}
+  .zone{margin-top:16px;break-inside:avoid}
+  input.txt,input.num{border-bottom:1px solid #d7dee8}
+  @page{size:letter;margin:11mm}
+}
+</style>
+</head>
+<body>
+
+<div class="tools">
+  <button onclick="window.print()">Imprimir / Guardar en PDF</button>
+  <button class="alt" onclick="if(confirm('¿Borrar todo lo escrito?'))location.reload()">Empezar de nuevo</button>
+  <button class="alt" onclick="demo()">Ver ejemplo lleno</button>
+</div>
+
+<div class="sheet">
+  <div class="marcas">
+    <div class="lockup"><span class="lc">ICONE</span><span class="ll">ialabs</span></div>
+    <div class="fon">Fonsodi</div>
+  </div>
+  <div class="top">
+    <h1>Mapa de Control Financiero Personal
+      <small>Consumo Consciente · Recupera el control de tu dinero sin dejar de vivir bien</small></h1>
+    <div class="ident">Nombre: <input type="text" placeholder="escribe aquí"><br>Fecha: <input type="text" placeholder="día / mes / año"></div>
+  </div>
+
+  <!-- ZONA 1 -->
+  <div class="zone">
+    <div class="zh"><div class="zn">1</div><div class="zt">Lo que realmente llega</div></div>
+    <div class="zd">No el sueldo del contrato: lo que de verdad entra a tu cuenta cada mes.</div>
+    <table>
+      <tr><td><input class="txt" value="Sueldo neto (lo que llega a la cuenta)" readonly></td><td style="width:170px"><input class="num i1" placeholder="$ 0"></td></tr>
+      <tr><td><input class="txt" value="Horas extra / recargos / comisiones (promedio)" readonly></td><td><input class="num i1" placeholder="$ 0"></td></tr>
+      <tr><td><input class="txt" value="Otros ingresos (negocio, ayudas, arriendo…)" readonly></td><td><input class="num i1" placeholder="$ 0"></td></tr>
+      <tr class="tot"><td>TOTAL QUE LLEGA</td><td class="v" id="t1">$ 0</td></tr>
+    </table>
+    <div class="hint">Si tienes prima o bonificaciones, divídelas entre 12 y súmalas aquí. Así ves tu mes real.</div>
+  </div>
+
+  <!-- ZONA 2 -->
+  <div class="zone">
+    <div class="zh"><div class="zn">2</div><div class="zt">Lo que ya no es mío</div></div>
+    <div class="zd">Lo que sale sin que tú decidas cada mes: ya está comprometido antes de llegar.</div>
+    <table>
+      <tr><td><input class="txt" value="Descuentos de nómina y fondo (ahorro obligatorio, aportes)" readonly></td><td style="width:170px"><input class="num i2" placeholder="$ 0"></td></tr>
+      <tr><td><input class="txt" value="Cuotas de créditos y libranzas" readonly></td><td><input class="num i2" placeholder="$ 0"></td></tr>
+      <tr><td><input class="txt" value="Arriendo o cuota de vivienda" readonly></td><td><input class="num i2" placeholder="$ 0"></td></tr>
+      <tr><td><input class="txt" value="Servicios públicos e internet" readonly></td><td><input class="num i2" placeholder="$ 0"></td></tr>
+      <tr><td><input class="txt" value="Educación / colegio / cuidado de hijos" readonly></td><td><input class="num i2" placeholder="$ 0"></td></tr>
+      <tr><td><input class="txt" value="Seguros y otros fijos" readonly></td><td><input class="num i2" placeholder="$ 0"></td></tr>
+      <tr><td><input class="txt" placeholder="Otro (escríbelo)"></td><td><input class="num i2" placeholder="$ 0"></td></tr>
+      <tr class="tot"><td>TOTAL COMPROMETIDO</td><td class="v" id="t2">$ 0</td></tr>
+    </table>
+    <div class="res">
+      <div class="r-a"><span>% de mi sueldo ya comprometido</span><b id="pct">0%</b></div>
+      <div class="r-a"><span>Lo que queda bajo mi decisión</span><b id="libre">$ 0</b></div>
+      <div class="r-a"><span>Vale una hora de mi trabajo</span><b id="vhora">$ 0</b></div>
+    </div>
+    <div class="hint">La hora se calcula sobre 192 horas al mes. Guarda ese número: lo vas a usar toda la vida.</div>
+  </div>
+
+  <!-- ZONA 3 -->
+  <div class="zone">
+    <div class="zh"><div class="zn">3</div><div class="zt">Lo que decido cada día</div></div>
+    <div class="zd">Aquí —y solo aquí— está tu control real. Escribe el gasto de un mes normal y píntalo con su color.</div>
+    <div class="legend">
+      <span><b class="lv">V</b>VIDA · me sostiene o me da alegría real</span>
+      <span><b class="lc">C</b>COSTUMBRE · lo hago sin pensarlo</span>
+      <span><b class="lf">F</b>FUGA · no lo elegí, me lo vendieron</span>
+    </div>
+    <table>
+      <thead><tr><th>Gasto</th><th style="width:150px;text-align:right">Al mes</th><th class="sem-cell">Semáforo</th></tr></thead>
+      <tbody id="gastos"></tbody>
+      <tr class="tot"><td>TOTAL VARIABLE</td><td class="v" id="t3">$ 0</td><td></td></tr>
+    </table>
+    <div class="bar"><i class="bv" id="bv" style="width:0"></i><i class="bc" id="bc" style="width:0"></i><i class="bf" id="bf" style="width:0"></i></div>
+    <div class="res">
+      <div class="r-v"><span>🟢 Vida</span><b id="sv">$ 0</b></div>
+      <div class="r-c"><span>🟡 Costumbre</span><b id="sc">$ 0</b></div>
+      <div class="r-f"><span>🔴 Fuga</span><b id="sf">$ 0</b></div>
+    </div>
+  </div>
+
+  <!-- ZONA 4 -->
+  <div class="zone">
+    <div class="zh"><div class="zn">4</div><div class="zt">Mi fuga</div></div>
+    <div class="zd">Solo lo rojo, proyectado a un año. No es un regaño: es plata tuya que ahora puedes ver.</div>
+    <div class="hero">
+      <span>Se me está yendo al año</span>
+      <b id="anual">$ 0</b>
+      <small id="equiv">Equivale a <b style="display:inline;font-size:.83rem;color:#fff">0 horas</b> de tu trabajo · <span id="eqmes">0</span> veces tu sueldo mensual</small>
+    </div>
+    <div class="hint" style="margin-left:0">La meta no es que el rojo llegue a cero. La meta es que el rojo sea una decisión y no un accidente.</div>
+  </div>
+
+  <!-- ZONA 5 -->
+  <div class="zone">
+    <div class="zh"><div class="zn">5</div><div class="zt">Mi firma: la decisión de los próximos 7 días</div></div>
+    <div class="zd">Una sola acción. La más fácil, no la más heroica. Y con destino, o la plata se vuelve a ir.</div>
+    <div class="firma">
+      En los próximos 7 días voy a <input class="l" type="text" placeholder="qué vas a hacer">.<br>
+      Esto libera <input class="m" type="text" placeholder="$ cuánto"> al mes,<br>
+      y lo voy a destinar a <input class="l" type="text" placeholder="ahorro, abonar a capital, un objetivo…">.
+    </div>
+  </div>
+
+  <!-- FILTROS -->
+  <div class="filtros">
+    <h3>Los 3 filtros — recorta esto o tómale una foto</h3>
+    <div class="fgrid">
+      <div><b>1 · ¿Lo elegí yo?</b><p>¿O me lo pusieron enfrente? Vitrina, promoción, notificación, fila de la caja.</p></div>
+      <div><b>2 · ¿Cuántas horas cuesta?</b><p>Divide el precio entre el valor de tu hora. Ese es el precio real.</p></div>
+      <div><b>3 · ¿Lo querré en 30 días?</b><p>Si la respuesta no es un sí claro, espera. El deseo casi siempre baja.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="foot">ICONE ialabs · Jorge Hugo Pérez Gaona — Entrenamiento Consumo Consciente para afiliados de Fonsodi</div>
+
+<script>
+const CAT=["Comida fuera de casa / almuerzos","Domicilios y apps de comida","Café, gaseosas, antojos del día","Transporte no fijo (taxi, apps)","Mercado extra y compras de última hora","Suscripciones (streaming, apps, gimnasio)","Ropa, calzado y accesorios","Salidas, planes y celebraciones","Compras en la tienda donde trabajo","Regalos y ayudas a familiares","Datos, recargas y tecnología","Otro"];
+const tb=document.getElementById('gastos');
+tb.innerHTML=CAT.map((c,i)=>`<tr>
+<td><input class="txt" type="text" value="${c==='Otro'?'':c}" placeholder="${c==='Otro'?'Escribe otro gasto':''}"></td>
+<td><input class="num i3" data-i="${i}" placeholder="$ 0"></td>
+<td class="sem-cell">
+<input type="radio" class="v" name="s${i}" value="v" id="v${i}"><label for="v${i}">V</label>
+<input type="radio" class="c" name="s${i}" value="c" id="c${i}"><label for="c${i}">C</label>
+<input type="radio" class="f" name="s${i}" value="f" id="f${i}"><label for="f${i}">F</label>
+</td></tr>`).join('');
+
+const f=n=>'$ '+Math.round(n||0).toLocaleString('es-CO');
+const val=el=>{const n=parseFloat(String(el.value).replace(/[^\d]/g,''));return isNaN(n)?0:n};
+const sum=cl=>[...document.querySelectorAll('.'+cl)].reduce((a,e)=>a+val(e),0);
+
+function calc(){
+  const t1=sum('i1'),t2=sum('i2'),t3=sum('i3');
+  document.getElementById('t1').textContent=f(t1);
+  document.getElementById('t2').textContent=f(t2);
+  document.getElementById('t3').textContent=f(t3);
+  document.getElementById('pct').textContent=t1?Math.round(t2/t1*100)+'%':'0%';
+  document.getElementById('libre').textContent=f(t1-t2);
+  const vh=t1?t1/192:0;
+  document.getElementById('vhora').textContent=f(vh);
+  let s={v:0,c:0,f:0};
+  document.querySelectorAll('.i3').forEach(el=>{
+    const i=el.dataset.i, r=document.querySelector(`input[name="s${i}"]:checked`);
+    if(r) s[r.value]+=val(el);
+  });
+  document.getElementById('sv').textContent=f(s.v);
+  document.getElementById('sc').textContent=f(s.c);
+  document.getElementById('sf').textContent=f(s.f);
+  const tt=s.v+s.c+s.f||1;
+  document.getElementById('bv').style.width=(s.v/tt*100)+'%';
+  document.getElementById('bc').style.width=(s.c/tt*100)+'%';
+  document.getElementById('bf').style.width=(s.f/tt*100)+'%';
+  const an=s.f*12;
+  document.getElementById('anual').textContent=f(an);
+  document.getElementById('equiv').innerHTML='Equivale a <b style="display:inline;font-size:.83rem;color:#fff">'+
+    (vh?Math.round(an/vh).toLocaleString('es-CO'):0)+' horas</b> de tu trabajo · '+
+    (t1?(an/t1).toFixed(1):0)+' veces tu sueldo mensual';
+}
+document.addEventListener('input',calc);
+document.addEventListener('change',calc);
+document.querySelectorAll('.num').forEach(el=>{
+  el.addEventListener('blur',()=>{const v=val(el);el.value=v?f(v):''});
+  el.addEventListener('focus',()=>{el.value=String(val(el)||'')});
+});
+function demo(){
+  const d1=[2600000,320000,0],d2=[180000,540000,750000,210000,150000,60000,0];
+  document.querySelectorAll('.i1').forEach((e,i)=>e.value=f(d1[i]));
+  document.querySelectorAll('.i2').forEach((e,i)=>e.value=f(d2[i]));
+  const d3=[280000,180000,120000,90000,150000,75000,130000,160000,110000,80000,60000,0];
+  const sm=['c','f','f','c','c','f','c','v','f','v','c','v'];
+  document.querySelectorAll('.i3').forEach((e,i)=>{e.value=f(d3[i]);const r=document.getElementById(sm[i]+i);if(r)r.checked=true});
+  calc();
+}
+calc();
+</script>
+</body>
+</html>

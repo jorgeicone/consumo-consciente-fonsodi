@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consumo Consciente · Propuesta de intervención — Fonsodi</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#050d1f;--navy2:#0b1930;--cyan:#00d4ff;--purple:#7b2fff;--orange:#ff8c00;
+      --white:#fff;--muted:#8fa3c4;--green:#28d17c;--yellow:#ffd166;--red:#ff4d6d;--line:rgba(255,255,255,.09)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--white);font-family:'Inter',system-ui,sans-serif;line-height:1.62;overflow-x:hidden}
+canvas#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* MARCAS */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;
+  padding:26px 0 0;flex-wrap:wrap}
+.lockup{display:inline-flex;align-items:baseline;gap:9px;line-height:1}
+.lockup .lc{font-size:1.35rem;font-weight:800;color:#1f9dff;letter-spacing:.5px;
+  border-bottom:2px solid #1f9dff;padding-bottom:5px}
+.lockup .ll{font-size:1.2rem;font-weight:400;color:#c9d6e6;letter-spacing:.2px}
+.cliente{display:flex;align-items:center;gap:12px;font-size:.72rem;letter-spacing:2.2px;
+  text-transform:uppercase;color:var(--muted);font-weight:700}
+.cliente .fon{display:inline-flex;align-items:center;justify-content:center;
+  padding:8px 20px;border:1px solid rgba(255,255,255,.16);border-radius:10px;
+  background:rgba(255,255,255,.05);font-size:1.05rem;font-weight:800;letter-spacing:1.4px;
+  color:#fff;text-transform:none}
+.foot-marks{display:flex;justify-content:center;align-items:center;gap:26px;flex-wrap:wrap;margin-bottom:18px}
+.foot-marks .sep{width:1px;height:26px;background:var(--line)}
+header{padding:44px 0 54px}
+.badge{display:inline-block;padding:7px 18px;border:1px solid rgba(0,212,255,.4);border-radius:50px;
+  font-size:.7rem;letter-spacing:2.6px;text-transform:uppercase;color:var(--cyan);background:rgba(0,212,255,.06);margin-bottom:28px}
+h1{font-size:clamp(2.1rem,5.4vw,3.7rem);font-weight:900;line-height:1.06;letter-spacing:-1.6px;
+   background:linear-gradient(115deg,var(--cyan),var(--purple) 72%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.tag-sub{font-size:clamp(1.05rem,2.3vw,1.5rem);color:#dbe6f5;font-weight:300;margin-top:14px;letter-spacing:-.3px}
+.ficha{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.chip{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:50px;padding:9px 18px;font-size:.83rem;color:#cfe0f5}
+.chip b{color:var(--cyan)}
+
+section{padding:56px 0;border-top:1px solid var(--line)}
+.sec-lab{font-size:.68rem;letter-spacing:2.6px;text-transform:uppercase;color:var(--orange);font-weight:800;margin-bottom:14px}
+h2{font-size:clamp(1.5rem,3.3vw,2.1rem);font-weight:800;letter-spacing:-.7px;line-height:1.15;margin-bottom:16px}
+h2 em{font-style:normal;background:linear-gradient(115deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.lead{color:#b9cae3;font-size:1.05rem;max-width:800px}
+h3{font-size:1.08rem;font-weight:700;margin-bottom:8px}
+p+p{margin-top:12px}
+
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:30px}
+.box{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:16px;padding:26px}
+.box.hi{border-color:rgba(0,212,255,.35);background:rgba(0,212,255,.05)}
+.box p{color:#b9cae3;font-size:.95rem}
+.box ul{list-style:none;margin-top:12px}
+.box li{position:relative;padding-left:20px;margin-bottom:9px;color:#c3d3ea;font-size:.94rem}
+.box li::before{content:"▸";position:absolute;left:0;color:var(--cyan)}
+
+/* FASES */
+.fase{display:grid;grid-template-columns:76px 1fr;gap:22px;padding:26px 0;border-bottom:1px solid var(--line)}
+.fase:last-child{border-bottom:none}
+.fn{width:60px;height:60px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+    font-size:1.5rem;font-weight:900;color:var(--navy)}
+.f1{background:var(--cyan)}.f2{background:var(--purple);color:#fff}.f3{background:var(--orange)}.f4{background:var(--green)}
+.fase h3{font-size:1.3rem;font-weight:800;letter-spacing:-.4px;margin-bottom:4px}
+.fase .qh{font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:800;margin:16px 0 8px}
+.fase ul{list-style:none}
+.fase li{position:relative;padding-left:20px;margin-bottom:8px;color:#c3d3ea;font-size:.95rem}
+.fase li::before{content:"▸";position:absolute;left:0;color:var(--cyan)}
+.obj{background:rgba(123,47,255,.08);border:1px solid rgba(123,47,255,.3);border-radius:12px;padding:14px 18px;margin-top:16px}
+.obj b{color:#c4a3ff;font-size:.68rem;letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:5px}
+.obj span{color:#dbe6f5;font-size:.96rem}
+
+/* TEMARIO */
+.temas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:26px}
+.tema{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px;padding:20px;transition:.25s}
+.tema:hover{border-color:rgba(0,212,255,.4);transform:translateY(-3px)}
+.tema b{display:block;font-size:.98rem;margin-bottom:6px}
+.tema span{font-size:.88rem;color:var(--muted)}
+
+/* SEMAFORO */
+.sem{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:22px}
+.sem div{border-radius:14px;padding:18px;border:1px solid}
+.s1{background:rgba(40,209,124,.07);border-color:rgba(40,209,124,.35)}
+.s2{background:rgba(255,209,102,.07);border-color:rgba(255,209,102,.35)}
+.s3{background:rgba(255,77,109,.07);border-color:rgba(255,77,109,.35)}
+.sem h4{font-size:1rem;font-weight:800;margin-bottom:5px}
+.s1 h4{color:var(--green)}.s2 h4{color:var(--yellow)}.s3 h4{color:var(--red)}
+.sem p{font-size:.88rem;color:#c3d3ea}
+
+/* ENTREGABLE */
+.art{background:linear-gradient(135deg,#0a1730,#12224a);border:1px solid rgba(0,212,255,.3);
+     border-radius:20px;padding:32px;margin-top:26px}
+.zonas{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:22px}
+.z{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:16px}
+.z b{display:block;color:var(--cyan);font-size:.68rem;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:6px}
+.z span{font-size:.92rem;color:#dbe6f5;font-weight:600;display:block;margin-bottom:4px}
+.z small{font-size:.82rem;color:var(--muted)}
+.firma-demo{background:rgba(255,140,0,.07);border:1px dashed rgba(255,140,0,.5);border-radius:12px;
+  padding:20px;margin-top:20px;font-size:1.02rem;color:#ffd9ac;line-height:2}
+.firma-demo u{color:var(--orange);text-decoration:none;border-bottom:1px solid var(--orange);padding:0 26px}
+
+/* LLEVAN */
+.llevan{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:26px}
+.ll{border-radius:14px;padding:22px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.ll .ic{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  font-weight:900;color:var(--navy);margin-bottom:12px;font-size:1rem}
+.ll p{font-size:.93rem;color:#c3d3ea}
+.ll b{display:block;margin-bottom:6px;font-size:1rem}
+
+/* MEDICION */
+.med{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:24px}
+.med div{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px;padding:20px}
+.med b{display:block;color:var(--cyan);font-size:.98rem;margin-bottom:6px}
+.med p{font-size:.88rem;color:var(--muted)}
+
+.cierre{background:linear-gradient(135deg,rgba(0,212,255,.09),rgba(123,47,255,.09));
+  border:1px solid rgba(0,212,255,.28);border-radius:20px;padding:36px;text-align:center;margin:56px 0}
+.cierre p{font-size:clamp(1.15rem,2.6vw,1.6rem);font-weight:700;line-height:1.4;letter-spacing:-.4px}
+.cierre span{color:var(--cyan)}
+footer{border-top:1px solid var(--line);padding:32px 0 60px;text-align:center;color:var(--muted);font-size:.82rem}
+footer b{color:var(--cyan)}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div class="wrap">
+
+<div class="topbar">
+  <div class="lockup"><span class="lc">ICONE</span><span class="ll">ialabs</span></div>
+  <div class="cliente">Preparado para <span class="fon">Fonsodi</span></div>
+</div>
+
+<header>
+  <span class="badge">Propuesta de intervención</span>
+  <h1>Consumo Consciente</h1>
+  <p class="tag-sub">Recupera el control de tu dinero sin dejar de vivir bien.</p>
+  <div class="ficha">
+    <div class="chip">Duración <b>2 horas</b></div>
+    <div class="chip">Modalidad <b>Virtual en vivo</b></div>
+    <div class="chip">Dirigido a <b>Afiliados de Fonsodi</b></div>
+    <div class="chip">Grupo <b>20 a 40 personas</b></div>
+    <div class="chip">Facilita <b>Jorge Hugo Pérez Gaona</b></div>
+  </div>
+</header>
+
+<!-- DESCRIPCIÓN Y OBJETIVO -->
+<section>
+  <div class="sec-lab">De qué se trata</div>
+  <h2>Cada decisión diaria impacta<br><em>la tranquilidad financiera</em></h2>
+  <p class="lead">Esta intervención permite desarrollar conciencia sobre los hábitos de consumo y recuperar el control del dinero. No es un curso de finanzas ni un llamado a la austeridad: es un espacio de trabajo personal donde cada participante observa su propio comportamiento de gasto y construye, durante la sesión, un instrumento propio para decidir.</p>
+  <div class="two">
+    <div class="box hi">
+      <h3>Objetivo del entrenamiento</h3>
+      <p>Desarrollar conciencia financiera y fortalecer la capacidad de tomar decisiones de gasto más claras.</p>
+    </div>
+    <div class="box">
+      <h3>Principio de trabajo</h3>
+      <p>El participante no recibe recomendaciones sobre qué debe dejar de gastar. Trabaja sobre sus propios datos, con sus propias categorías, y llega a sus propias conclusiones. El facilitador aporta el método; las decisiones son de cada quien.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DIAGNÓSTICO INICIAL -->
+<section>
+  <div class="sec-lab">Punto de partida</div>
+  <h2>Diagnóstico inicial:<br><em>qué se hace y para qué</em></h2>
+  <p class="lead">La sesión abre con un diagnóstico personal. No es una encuesta ni un cuestionario de perfil: es un ejercicio guiado en el que cada participante levanta la información real de su propio dinero, en su propia hoja, sin compartirla con nadie.</p>
+
+  <div class="two">
+    <div class="box">
+      <h3>Qué se hace en el diagnóstico</h3>
+      <ul>
+        <li><b>Reconstrucción de memoria.</b> Cada participante escribe, sin consultar ninguna fuente, todo lo que gastó en los últimos siete días.</li>
+        <li><b>Contraste con el registro real.</b> Luego revisa sus movimientos bancarios de esos mismos días y compara ambas listas.</li>
+        <li><b>Levantamiento del ingreso real.</b> Registra lo que efectivamente llega a su cuenta cada mes, no el valor del contrato.</li>
+        <li><b>Identificación de lo comprometido.</b> Registra descuentos de nómina, cuotas, obligaciones fijas y todo lo que sale sin decisión mensual.</li>
+        <li><b>Cálculo del margen de decisión.</b> Establece qué porcentaje de su ingreso ya estaba comprometido antes de llegar, y cuánto queda realmente bajo su control.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Cómo se trabaja</h3>
+      <p>El ejercicio es individual y confidencial. Ningún participante comparte cifras: la información queda en su hoja de trabajo y solo se comentan percepciones, nunca montos.</p>
+      <p>El facilitador desarrolla el mismo ejercicio en pantalla con su propio caso, de manera que el grupo tenga un modelo visible de cómo se diligencia cada campo.</p>
+      <p>Los datos agregados del grupo se recogen mediante encuestas anónimas por rangos, de modo que cada persona pueda ubicarse frente al conjunto sin exponerse.</p>
+      <div class="obj">
+        <b>Objetivo del diagnóstico inicial</b>
+        <span>Que cada participante cuente con una lectura propia y verificable de su situación de gasto, que sirva como base de todo el trabajo posterior de la sesión y como línea de partida para medir su avance después.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESARROLLO -->
+<section>
+  <div class="sec-lab">Cómo se desarrolla</div>
+  <h2>Cuatro momentos<br><em>de trabajo</em></h2>
+  <p class="lead">La sesión avanza en secuencia: cada momento se apoya en lo que el participante produjo en el anterior.</p>
+
+  <div class="fase">
+    <div><div class="fn f1">1</div></div>
+    <div>
+      <h3>Observar</h3>
+      <p class="lead">Se realiza el diagnóstico inicial descrito arriba y se introduce el concepto de <b>brecha de conciencia</b>: la distancia entre lo que la persona cree que gasta y lo que efectivamente gasta. Se trabaja con aritmética sencilla y verificable sobre el efecto acumulado del gasto que no se registra.</p>
+      <div class="qh">Qué produce el participante</div>
+      <ul><li>Las dos primeras zonas de su Mapa de Control Financiero: ingreso real y gasto comprometido.</li></ul>
+    </div>
+  </div>
+
+  <div class="fase">
+    <div><div class="fn f2">2</div></div>
+    <div>
+      <h3>Comprender</h3>
+      <p class="lead">Se examinan los mecanismos que activan el gasto no deliberado. El grupo aporta desde su propia experiencia laboral en el sector comercial y luego se analiza cómo esos mismos mecanismos operan sobre ellos como consumidores. Se revisan cuatro disparadores: la regulación emocional, la ausencia de fricción en el pago, el desplazamiento del precio hacia la cuota y la comparación social.</p>
+      <div class="qh">Qué produce el participante</div>
+      <ul><li>La identificación de su propio disparador dominante, registrada en su mapa.</li></ul>
+    </div>
+  </div>
+
+  <div class="fase">
+    <div><div class="fn f3">3</div></div>
+    <div>
+      <h3>Decidir</h3>
+      <p class="lead">Cada participante registra su gasto variable mensual, categoría por categoría, y lo clasifica con un semáforo de tres estados. La clasificación la hace cada quien según su propio criterio; no hay categorías correctas ni incorrectas. Con esa clasificación calcula el monto que sale sin decisión y su proyección anual.</p>
+      <div class="sem">
+        <div class="s1"><h4>Vida</h4><p>Sostiene o produce bienestar real. Se preserva de forma explícita.</p></div>
+        <div class="s2"><h4>Costumbre</h4><p>Se ejecuta de forma automática, sin evaluación previa.</p></div>
+        <div class="s3"><h4>Fuga</h4><p>No hubo elección: se activó por estímulo externo o por renovación automática.</p></div>
+      </div>
+      <div class="qh">Qué produce el participante</div>
+      <ul><li>Su gasto variable clasificado y su cifra propia de gasto no deliberado, mensual y anualizada.</li></ul>
+    </div>
+  </div>
+
+  <div class="fase">
+    <div><div class="fn f4">4</div></div>
+    <div>
+      <h3>Comprometer</h3>
+      <p class="lead">Se entrega un criterio portátil de decisión —tres preguntas de aplicación inmediata en el momento de compra— y cada participante formula una única acción para los siete días siguientes, con su monto asociado y su destino definido.</p>
+      <div class="qh">Qué produce el participante</div>
+      <ul><li>Su Mapa completo y una decisión escrita, medible y con plazo.</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTENIDOS -->
+<section>
+  <div class="sec-lab">Contenidos</div>
+  <h2>Temas que <em>se abordan</em></h2>
+  <div class="temas">
+    <div class="tema"><b>La brecha de conciencia</b><span>Por qué el dinero que no se registra no llega a decidirse.</span></div>
+    <div class="tema"><b>Ingreso real y margen de decisión</b><span>Diferencia entre lo que se gana, lo que llega y lo que queda disponible.</span></div>
+    <div class="tema"><b>Gasto comprometido</b><span>Obligaciones fijas, descuentos y cuotas: su peso sobre el ingreso.</span></div>
+    <div class="tema"><b>Disparadores del consumo</b><span>Emoción, fricción cero, la cuota como precio y comparación social.</span></div>
+    <div class="tema"><b>Costumbre frente a decisión</b><span>Cómo distinguir el gasto elegido del gasto automático.</span></div>
+    <div class="tema"><b>El costo en tiempo</b><span>Traducción del precio a horas de trabajo propias como criterio de compra.</span></div>
+    <div class="tema"><b>Criterio de decisión</b><span>Tres preguntas de aplicación inmediata antes de pagar.</span></div>
+    <div class="tema"><b>Destino del excedente</b><span>Qué hacer con el dinero liberado para que no se reabsorba.</span></div>
+  </div>
+</section>
+
+<!-- ENTREGABLE -->
+<section>
+  <div class="sec-lab">Entregable</div>
+  <h2>Mapa de Control<br><em>Financiero Personal</em></h2>
+  <p class="lead">El entregable no es un material de consulta: es un instrumento que cada participante construye durante la sesión y termina antes de que la sesión cierre. Se entrega en dos formatos —uno digital que realiza los cálculos automáticamente y uno impreso para diligenciar a mano— de modo que cada persona trabaje en el que prefiera.</p>
+
+  <div class="art">
+    <h3 style="font-size:1.15rem">Cinco zonas</h3>
+    <div class="zonas">
+      <div class="z"><b>Zona 1</b><span>Lo que realmente llega</span><small>Ingreso neto mensual, incluidos variables y extras.</small></div>
+      <div class="z"><b>Zona 2</b><span>Lo que ya está comprometido</span><small>Descuentos, cuotas y obligaciones fijas. Arroja el porcentaje comprometido y el valor de una hora de trabajo.</small></div>
+      <div class="z"><b>Zona 3</b><span>Lo que se decide cada día</span><small>Gasto variable mensual, registrado por categorías.</small></div>
+      <div class="z"><b>Zona 4</b><span>El semáforo</span><small>Clasificación del gasto variable y cálculo del gasto no deliberado, mensual y anual.</small></div>
+      <div class="z"><b>Zona 5</b><span>La decisión</span><small>Compromiso escrito para los siguientes siete días, con monto y destino.</small></div>
+    </div>
+    <div class="firma-demo">
+      En los próximos 7 días voy a <u></u>.<br>
+      Esto libera <u></u> al mes, y lo voy a destinar a <u></u>.
+    </div>
+    <a href="./mapa.html" target="_blank" style="display:inline-block;margin-top:22px;background:var(--orange);
+       color:#0a0a0a;font-weight:800;padding:13px 28px;border-radius:50px;text-decoration:none;font-size:.92rem">
+       Ver el entregable →</a>
+    <p style="margin-top:18px;color:#b9cae3;font-size:.93rem">Cada participante conserva su mapa. La información que contiene es privada: no se recoge, no se comparte y no se reporta.</p>
+  </div>
+</section>
+
+<!-- LO QUE SE LLEVAN -->
+<section>
+  <div class="sec-lab">Resultado de la sesión</div>
+  <h2>Lo que se llevan<br><em>los participantes</em></h2>
+  <div class="llevan">
+    <div class="ll"><div class="ic" style="background:var(--cyan)">01</div><b>Mayor claridad sobre cómo usan su dinero</b><p>Un registro propio de su ingreso real, su gasto comprometido y su gasto variable.</p></div>
+    <div class="ll"><div class="ic" style="background:var(--purple);color:#fff">02</div><b>Recuperación de control sobre sus decisiones financieras</b><p>La identificación del margen sobre el que efectivamente pueden decidir y qué ocurre dentro de él.</p></div>
+    <div class="ll"><div class="ic" style="background:var(--orange)">03</div><b>Criterio para tomar decisiones de consumo más conscientes</b><p>Tres preguntas de aplicación inmediata y el cálculo del costo en horas de trabajo.</p></div>
+    <div class="ll"><div class="ic" style="background:var(--green)">04</div><b>Su Mapa de Control Financiero Personal</b><p>Terminado durante la sesión, con una decisión escrita para la semana siguiente.</p></div>
+  </div>
+</section>
+
+<!-- MEDICIÓN -->
+<section>
+  <div class="sec-lab">Medición</div>
+  <h2>Cómo se <em>evalúa la intervención</em></h2>
+  <p class="lead">La sesión incluye un sistema de evaluación propio que se aplica al cierre y entrega resultados a Fonsodi sin trabajo adicional de su parte.</p>
+  <div class="med">
+    <div><b>Encuesta a participantes</b><p>Quince preguntas sobre satisfacción, contenido, facilitación, aplicabilidad y confianza, más NPS y testimonios con autorización expresa de publicación.</p></div>
+    <div><b>Panel de resultados</b><p>Consolidado de calificaciones, recomendación y comentarios, disponible para el área responsable del programa.</p></div>
+    <div><b>Informe compartible</b><p>Resumen agregado de resultados, sin datos personales, apto para presentar internamente.</p></div>
+  </div>
+  <div class="two" style="margin-top:20px">
+    <div class="box">
+      <h3>Seguimiento sugerido</h3>
+      <p>Un mensaje breve a los siete días y otro a los treinta, con una sola pregunta sobre el cumplimiento de la acción comprometida. Permite convertir la sesión en una intervención con seguimiento, no en una actividad aislada.</p>
+    </div>
+    <div class="box">
+      <h3>Condiciones para el desarrollo</h3>
+      <p>Sesión en vivo por la plataforma que Fonsodi disponga, con función de encuestas y chat habilitados. Cada participante debe contar con su mapa impreso o abierto en pantalla y acceso a su información bancaria durante el primer ejercicio.</p>
+    </div>
+  </div>
+</section>
+
+<div class="cierre">
+  <p>Consumo consciente no es gastar menos.<br><span>Es que cada peso que sale lleve su firma.</span></p>
+</div>
+
+<footer>
+  <div class="foot-marks">
+    <div class="lockup"><span class="lc">ICONE</span><span class="ll">ialabs</span></div>
+    <div class="sep"></div>
+    <div class="cliente"><span class="fon">Fonsodi</span></div>
+  </div>
+  <p>Jorge Hugo Pérez Gaona</p>
+  <p style="margin-top:6px;opacity:.65">Propuesta de intervención para Fonsodi · Consumo Consciente: recupera el control de tu dinero sin dejar de vivir bien</p>
+</footer>
+</div>
+
+<script>
+const cv=document.getElementById('stars'),cx=cv.getContext('2d');let st=[];
+function rs(){cv.width=innerWidth;cv.height=innerHeight;st=Array.from({length:100},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.3+.2,a:Math.random(),s:Math.random()*.01+.002}))}
+function dr(){cx.clearRect(0,0,cv.width,cv.height);st.forEach(p=>{p.a+=p.s;if(p.a>1||p.a<0)p.s*=-1;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fillStyle='rgba(0,212,255,'+(Math.abs(p.a)*.5)+')';cx.fill()});requestAnimationFrame(dr)}
+rs();dr();addEventListener('resize',rs);
+</script>
+</body>
+</html>

@@ -39,7 +39,16 @@ h1{font-size:clamp(2.1rem,5.4vw,3.7rem);font-weight:900;line-height:1.06;letter-
 .chip{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:50px;padding:9px 18px;font-size:.83rem;color:#cfe0f5}
 .chip b{color:var(--cyan)}
 
-section{padding:56px 0;border-top:1px solid var(--line)}
+/* NAV */
+nav{position:sticky;top:0;z-index:40;background:rgba(5,13,31,.9);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line)}
+.nav-in{max-width:1080px;margin:0 auto;padding:0 24px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.nav-in button{background:none;border:none;color:var(--muted);font-family:inherit;font-size:.84rem;
+  font-weight:600;padding:15px 13px;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:.2s}
+.nav-in button:hover{color:#fff}
+.nav-in button.on{color:var(--cyan);border-bottom-color:var(--cyan)}
+section{padding:56px 0;border-top:1px solid var(--line);scroll-margin-top:70px}
 .sec-lab{font-size:.68rem;letter-spacing:2.6px;text-transform:uppercase;color:var(--orange);font-weight:800;margin-bottom:14px}
 h2{font-size:clamp(1.5rem,3.3vw,2.1rem);font-weight:800;letter-spacing:-.7px;line-height:1.15;margin-bottom:16px}
 h2 em{font-style:normal;background:linear-gradient(115deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
@@ -69,6 +78,38 @@ p+p{margin-top:12px}
 .obj{background:rgba(123,47,255,.08);border:1px solid rgba(123,47,255,.3);border-radius:12px;padding:14px 18px;margin-top:16px}
 .obj b{color:#c4a3ff;font-size:.68rem;letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:5px}
 .obj span{color:#dbe6f5;font-size:.96rem}
+
+/* ACORDEON FASES */
+.fase{transition:.2s}
+.fase-h:hover h3{color:var(--cyan)}
+.fase-h{display:flex;align-items:center;gap:14px;cursor:pointer;user-select:none}
+.fase-h h3{transition:.2s;flex:1}
+.chev{color:var(--muted);font-size:.85rem;transition:.3s;flex:none}
+.fase.open .chev{transform:rotate(90deg);color:var(--cyan)}
+.fase-b{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.3,.9,.3,1);opacity:.25}
+.fase.open .fase-b{max-height:1400px;opacity:1}
+.hint-click{display:none}
+
+/* SEMAFORO INTERACTIVO */
+.sem div{cursor:pointer;transition:.22s}
+.sem div:hover{transform:translateY(-3px)}
+.sem div.act{box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.sem-det{margin-top:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);
+  border-radius:14px;padding:20px;min-height:96px}
+.sem-det b{display:block;margin-bottom:8px;font-size:.98rem}
+.sem-det ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sem-det li::before{content:none}
+.sem-det li{padding-left:14px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:20px;
+  padding:6px 14px;font-size:.85rem;color:#c3d3ea}
+.sem-det p{color:#b9cae3;font-size:.93rem}
+
+/* BOTONES */
+.btn{display:inline-block;background:var(--orange);color:#0a0a0a;font-weight:800;padding:13px 28px;
+  border-radius:50px;text-decoration:none;font-size:.92rem;transition:.22s;border:none;cursor:pointer;font-family:inherit}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,140,0,.35)}
+.btn.ghost{background:transparent;color:#dbe6f5;border:1px solid rgba(255,255,255,.22)}
+.btn.ghost:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:none}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
 
 /* TEMARIO */
 .temas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:26px}
@@ -141,10 +182,27 @@ footer b{color:var(--cyan)}
     <div class="chip">Grupo <b>20 a 40 personas</b></div>
     <div class="chip">Facilita <b>Jorge Hugo Pérez Gaona</b></div>
   </div>
+  <div class="btn-row">
+    <a class="btn" href="./mapa.html" target="_blank">Ver el entregable</a>
+    <a class="btn ghost" href="./evaluacion.html" target="_blank">Ver la evaluación</a>
+  </div>
 </header>
+</div>
+
+<nav><div class="nav-in">
+  <button data-go="s1">De qué se trata</button>
+  <button data-go="s2">Diagnóstico inicial</button>
+  <button data-go="s3">Desarrollo</button>
+  <button data-go="s4">Contenidos</button>
+  <button data-go="s5">Entregable</button>
+  <button data-go="s6">Resultado</button>
+  <button data-go="s7">Medición</button>
+</div></nav>
+
+<div class="wrap">
 
 <!-- DESCRIPCIÓN Y OBJETIVO -->
-<section>
+<section id="s1">
   <div class="sec-lab">De qué se trata</div>
   <h2>Cada decisión diaria impacta<br><em>la tranquilidad financiera</em></h2>
   <p class="lead">Esta intervención permite desarrollar conciencia sobre los hábitos de consumo y recuperar el control del dinero. No es un curso de finanzas ni un llamado a la austeridad: es un espacio de trabajo personal donde cada participante observa su propio comportamiento de gasto y construye, durante la sesión, un instrumento propio para decidir.</p>
@@ -161,7 +219,7 @@ footer b{color:var(--cyan)}
 </section>
 
 <!-- DIAGNÓSTICO INICIAL -->
-<section>
+<section id="s2">
   <div class="sec-lab">Punto de partida</div>
   <h2>Diagnóstico inicial:<br><em>qué se hace y para qué</em></h2>
   <p class="lead">La sesión abre con un diagnóstico personal. No es una encuesta ni un cuestionario de perfil: es un ejercicio guiado en el que cada participante levanta la información real de su propio dinero, en su propia hoja, sin compartirla con nadie.</p>
@@ -191,7 +249,7 @@ footer b{color:var(--cyan)}
 </section>
 
 <!-- DESARROLLO -->
-<section>
+<section id="s3">
   <div class="sec-lab">Cómo se desarrolla</div>
   <h2>Cuatro momentos<br><em>de trabajo</em></h2>
   <p class="lead">La sesión avanza en secuencia: cada momento se apoya en lo que el participante produjo en el anterior.</p>
@@ -199,51 +257,56 @@ footer b{color:var(--cyan)}
   <div class="fase">
     <div><div class="fn f1">1</div></div>
     <div>
-      <h3>Observar</h3>
+      <div class="fase-h"><h3>Observar</h3><span class="chev">▶</span></div><div class="fase-b">
       <p class="lead">Se realiza el diagnóstico inicial descrito arriba y se introduce el concepto de <b>brecha de conciencia</b>: la distancia entre lo que la persona cree que gasta y lo que efectivamente gasta. Se trabaja con aritmética sencilla y verificable sobre el efecto acumulado del gasto que no se registra.</p>
       <div class="qh">Qué produce el participante</div>
       <ul><li>Las dos primeras zonas de su Mapa de Control Financiero: ingreso real y gasto comprometido.</li></ul>
+      </div>
     </div>
   </div>
 
   <div class="fase">
     <div><div class="fn f2">2</div></div>
     <div>
-      <h3>Comprender</h3>
+      <div class="fase-h"><h3>Comprender</h3><span class="chev">▶</span></div><div class="fase-b">
       <p class="lead">Se examinan los mecanismos que activan el gasto no deliberado. El grupo aporta desde su propia experiencia laboral en el sector comercial y luego se analiza cómo esos mismos mecanismos operan sobre ellos como consumidores. Se revisan cuatro disparadores: la regulación emocional, la ausencia de fricción en el pago, el desplazamiento del precio hacia la cuota y la comparación social.</p>
       <div class="qh">Qué produce el participante</div>
       <ul><li>La identificación de su propio disparador dominante, registrada en su mapa.</li></ul>
+      </div>
     </div>
   </div>
 
   <div class="fase">
     <div><div class="fn f3">3</div></div>
     <div>
-      <h3>Decidir</h3>
+      <div class="fase-h"><h3>Decidir</h3><span class="chev">▶</span></div><div class="fase-b">
       <p class="lead">Cada participante registra su gasto variable mensual, categoría por categoría, y lo clasifica con un semáforo de tres estados. La clasificación la hace cada quien según su propio criterio; no hay categorías correctas ni incorrectas. Con esa clasificación calcula el monto que sale sin decisión y su proyección anual.</p>
-      <div class="sem">
-        <div class="s1"><h4>Vida</h4><p>Sostiene o produce bienestar real. Se preserva de forma explícita.</p></div>
-        <div class="s2"><h4>Costumbre</h4><p>Se ejecuta de forma automática, sin evaluación previa.</p></div>
-        <div class="s3"><h4>Fuga</h4><p>No hubo elección: se activó por estímulo externo o por renovación automática.</p></div>
+      <div class="sem" id="sem">
+        <div class="s1" data-k="v"><h4>Vida</h4><p>Sostiene o produce bienestar real. Se preserva de forma explícita.</p></div>
+        <div class="s2" data-k="c"><h4>Costumbre</h4><p>Se ejecuta de forma automática, sin evaluación previa.</p></div>
+        <div class="s3" data-k="f"><h4>Fuga</h4><p>No hubo elección: se activó por estímulo externo o por renovación automática.</p></div>
       </div>
+      <div class="sem-det" id="semdet"></div>
       <div class="qh">Qué produce el participante</div>
       <ul><li>Su gasto variable clasificado y su cifra propia de gasto no deliberado, mensual y anualizada.</li></ul>
+      </div>
     </div>
   </div>
 
   <div class="fase">
     <div><div class="fn f4">4</div></div>
     <div>
-      <h3>Comprometer</h3>
+      <div class="fase-h"><h3>Comprometer</h3><span class="chev">▶</span></div><div class="fase-b">
       <p class="lead">Se entrega un criterio portátil de decisión —tres preguntas de aplicación inmediata en el momento de compra— y cada participante formula una única acción para los siete días siguientes, con su monto asociado y su destino definido.</p>
       <div class="qh">Qué produce el participante</div>
       <ul><li>Su Mapa completo y una decisión escrita, medible y con plazo.</li></ul>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- CONTENIDOS -->
-<section>
+<section id="s4">
   <div class="sec-lab">Contenidos</div>
   <h2>Temas que <em>se abordan</em></h2>
   <div class="temas">
@@ -259,7 +322,7 @@ footer b{color:var(--cyan)}
 </section>
 
 <!-- ENTREGABLE -->
-<section>
+<section id="s5">
   <div class="sec-lab">Entregable</div>
   <h2>Mapa de Control<br><em>Financiero Personal</em></h2>
   <p class="lead">El entregable no es un material de consulta: es un instrumento que cada participante construye durante la sesión y termina antes de que la sesión cierre. Se entrega en dos formatos —uno digital que realiza los cálculos automáticamente y uno impreso para diligenciar a mano— de modo que cada persona trabaje en el que prefiera.</p>
@@ -277,7 +340,7 @@ footer b{color:var(--cyan)}
       En los próximos 7 días voy a <u></u>.<br>
       Esto libera <u></u> al mes, y lo voy a destinar a <u></u>.
     </div>
-    <a href="./mapa.html" target="_blank" style="display:inline-block;margin-top:22px;background:var(--orange);
+    <a href="./mapa/" target="_blank" style="display:inline-block;margin-top:22px;background:var(--orange);
        color:#0a0a0a;font-weight:800;padding:13px 28px;border-radius:50px;text-decoration:none;font-size:.92rem">
        Ver el entregable →</a>
     <p style="margin-top:18px;color:#b9cae3;font-size:.93rem">Cada participante conserva su mapa. La información que contiene es privada: no se recoge, no se comparte y no se reporta.</p>
@@ -285,7 +348,7 @@ footer b{color:var(--cyan)}
 </section>
 
 <!-- LO QUE SE LLEVAN -->
-<section>
+<section id="s6">
   <div class="sec-lab">Resultado de la sesión</div>
   <h2>Lo que se llevan<br><em>los participantes</em></h2>
   <div class="llevan">
@@ -297,7 +360,7 @@ footer b{color:var(--cyan)}
 </section>
 
 <!-- MEDICIÓN -->
-<section>
+<section id="s7">
   <div class="sec-lab">Medición</div>
   <h2>Cómo se <em>evalúa la intervención</em></h2>
   <p class="lead">La sesión incluye un sistema de evaluación propio que se aplica al cierre y entrega resultados a Fonsodi sin trabajo adicional de su parte.</p>
@@ -338,6 +401,45 @@ const cv=document.getElementById('stars'),cx=cv.getContext('2d');let st=[];
 function rs(){cv.width=innerWidth;cv.height=innerHeight;st=Array.from({length:100},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.3+.2,a:Math.random(),s:Math.random()*.01+.002}))}
 function dr(){cx.clearRect(0,0,cv.width,cv.height);st.forEach(p=>{p.a+=p.s;if(p.a>1||p.a<0)p.s*=-1;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fillStyle='rgba(0,212,255,'+(Math.abs(p.a)*.5)+')';cx.fill()});requestAnimationFrame(dr)}
 rs();dr();addEventListener('resize',rs);
+/* ---- navegación con scrollspy ---- */
+const secs=[...document.querySelectorAll('section[id]')];
+const btns=[...document.querySelectorAll('.nav-in button')];
+btns.forEach(b=>b.onclick=()=>document.getElementById(b.dataset.go)
+  .scrollIntoView({behavior:'smooth',block:'start'}));
+function spy(){
+  let cur=secs[0].id;
+  for(const s of secs) if(s.getBoundingClientRect().top<=140) cur=s.id;
+  btns.forEach(b=>b.classList.toggle('on',b.dataset.go===cur));
+}
+addEventListener('scroll',spy,{passive:true});spy();
+
+/* ---- acordeón de fases ---- */
+document.querySelectorAll('.fase').forEach(f=>{
+  f.classList.add('open');
+  f.querySelector('.fase-h').onclick=()=>f.classList.toggle('open');
+});
+
+/* ---- semáforo interactivo ---- */
+const SEM={
+ v:{t:'\u{1F7E2} Vida',c:'#28d17c',d:'Gasto que sostiene o produce bienestar real. El entrenamiento lo protege de forma explícita: no se pide recortarlo.',
+    e:['El almuerzo con el equipo','El plan del fin de semana','El deporte que sí uso','Lo que le doy a mi familia']},
+ c:{t:'\u{1F7E1} Costumbre',c:'#ffd166',d:'Se ejecuta en automático, sin evaluación previa. No es bueno ni malo, pero no se eligió. Aquí suele estar el ajuste que no duele.',
+    e:['El café de todos los días','El domicilio entre semana','El mercado sin lista','El taxi por costumbre']},
+ f:{t:'\u{1F534} Fuga',c:'#ff4d6d',d:'No hubo elección: se activó por un estímulo externo o por una renovación automática. Esta es la cifra que cada participante calcula y proyecta a un año.',
+    e:['Suscripciones dormidas','Compra por impulso en la fila','La promo que no necesitaba','Cuotas que ya no recuerdo']}
+};
+const det=document.getElementById('semdet');
+function pinta(k){
+  const s=SEM[k];
+  det.innerHTML='<b style="color:'+s.c+'">'+s.t+'</b><p>'+s.d+'</p><ul>'+
+    s.e.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+  document.querySelectorAll('#sem div').forEach(d=>d.classList.toggle('act',d.dataset.k===k));
+}
+document.querySelectorAll('#sem div').forEach(d=>{
+  d.onclick=ev=>{ev.stopPropagation();pinta(d.dataset.k)};
+});
+pinta('f');
+
 </script>
 </body>
 </html>
